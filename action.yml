@@ -1,4 +1,4 @@
-name: "invariants"
+name: "Invariants Semantic Guard"
 description: "Zero-config semantic linter catching cents vs dollars, s vs ms, timezone traps, and missing multi-tenant org_id filters."
 author: "invariants contributors"
 
