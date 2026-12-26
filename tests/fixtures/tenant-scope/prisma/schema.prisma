@@ -1,0 +1,18 @@
+model Invoice {
+  id        String @id
+  orgId     String
+  status    String
+  amount    Int
+}
+
+model Project {
+  id          String @id
+  workspaceId String @map("workspace_id")
+  name        String
+}
+
+model Plan {
+  id    String @id
+  name  String
+  price Int
+}

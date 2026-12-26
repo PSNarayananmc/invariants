@@ -1,0 +1,51 @@
+name: "invariants"
+description: "Zero-config semantic linter catching cents vs dollars, s vs ms, timezone traps, and missing multi-tenant org_id filters."
+author: "invariants contributors"
+
+branding:
+  icon: "shield"
+  color: "red"
+
+inputs:
+  path:
+    description: "Directory or file path to scan"
+    required: false
+    default: "."
+  diff:
+    description: "Optional git ref (e.g. origin/main) to scan only changed lines"
+    required: false
+    default: ""
+  format:
+    description: "Output format: pretty, json, or sarif"
+    required: false
+    default: "pretty"
+  fail-on:
+    description: "Exit code 1 trigger: error, warn, or none"
+    required: false
+    default: "error"
+  rules:
+    description: "Optional comma-separated subset of rules (currency,time,timezone,tenant)"
+    required: false
+    default: ""
+  config:
+    description: "Optional path to .invariantsrc.json"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run invariants
+      shell: bash
+      run: |
+        ARGS=("check" "${{ inputs.path }}" "--format" "${{ inputs.format }}" "--fail-on" "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.diff }}" ]; then
+          ARGS+=("--diff" "${{ inputs.diff }}")
+        fi
+        if [ -n "${{ inputs.rules }}" ]; then
+          ARGS+=("--rules" "${{ inputs.rules }}")
+        fi
+        if [ -n "${{ inputs.config }}" ]; then
+          ARGS+=("--config" "${{ inputs.config }}")
+        fi
+        npx --yes invariants "${ARGS[@]}"
