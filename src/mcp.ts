@@ -14,7 +14,7 @@ export async function startMcpServer(version = "0.1.0"): Promise<void> {
     {
       title: "Check semantic invariants",
       description:
-        "Run deterministic semantic invariant checks (currency units, time units, timezone traps, and missing multi-tenant orgId/tenantId filters) on a repository or git diff.",
+        "Read-only local scan of the requested file or directory (default: current working directory). Detects currency-unit mismatches, time-unit mismatches, timezone traps, and missing tenant filters in Prisma, Drizzle, and raw SQL. If diffRef is supplied, limits findings to changed lines relative to that Git ref. If rules is supplied, runs only the selected rule aliases (currency, time, timezone, tenant). Returns a JSON object containing findings and scan summary counts/timing. Reads project source/schema files and may invoke local Git for diff scans; it does not modify project files or call remote services.",
       inputSchema: {
         path: z.string().optional().describe("Directory or file path to scan (defaults to cwd)."),
         diffRef: z
