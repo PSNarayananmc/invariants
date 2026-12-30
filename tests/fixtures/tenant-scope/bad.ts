@@ -32,5 +32,11 @@ export async function badTenantQueries() {
   // 8. Raw SQL missing WHERE completely
   const h = "DELETE FROM audit_logs";
 
-  return { a, b, c, d, e, f, g, h };
+
+  // 9. Tenant column in ORDER BY must not count as a WHERE filter
+  const i = "SELECT * FROM audit_logs WHERE action = 'login' ORDER BY organization_id";
+
+  // 10. Tenant column in GROUP BY must not count as a WHERE filter
+  const j = "SELECT action, COUNT(*) FROM audit_logs WHERE action = 'login' GROUP BY organization_id";
+\n  return { a, b, c, d, e, f, g, h, i, j };
 }
