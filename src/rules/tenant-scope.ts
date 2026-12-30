@@ -349,7 +349,7 @@ export const tenantScopeRule: Rule = {
       const tenantNames = buildTenantNameSet(table, ctx.config.tenantColumns);
       let hasTenant = false;
       for (const name of tenantNames) {
-        if (new RegExp(`\\\\b${name}\\\\b`, "i").test(wherePredicate)) {
+        if (new RegExp(`\\b${name}\\b`, "i").test(wherePredicate)) {
           hasTenant = true;
           break;
         }
