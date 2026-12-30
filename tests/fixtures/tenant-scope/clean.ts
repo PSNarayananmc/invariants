@@ -44,5 +44,5 @@ export async function cleanTenantQueries(
 
   // 9. Raw SQL remains scoped when ORDER BY follows a valid tenant predicate
   const i = "SELECT * FROM audit_logs WHERE organization_id = $1 ORDER BY id";
-\n  return { a, b, c, d, e, f, g, h, i };
+  return { a, b, c, d, e, f, g, h, i };
 }
