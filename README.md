@@ -163,6 +163,8 @@ npm run build
 npm test
 ```
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/psnarayananmc-invariants-q3k2nm?v=6120ff2a0234b2088b66b9dc98b78a8a)](https://m8ven.ai/mcp/psnarayananmc-invariants-q3k2nm?s=readme)
+
 ## License
 
 MIT
