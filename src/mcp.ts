@@ -9,19 +9,29 @@ export async function startMcpServer(version = "0.1.0"): Promise<void> {
     version,
   });
 
-  server.tool(
+  server.registerTool(
     "check_invariants",
-    "Run deterministic semantic invariant checks (currency units, time units, timezone traps, and missing multi-tenant orgId/tenantId filters) on a repository or git diff.",
     {
-      path: z.string().optional().describe("Directory or file path to scan (defaults to cwd)."),
-      diffRef: z
-        .string()
-        .optional()
-        .describe("Optional git ref (e.g. origin/main, HEAD~1) to only check changed lines."),
-      rules: z
-        .array(z.string())
-        .optional()
-        .describe("Optional subset of rules: currency, time, timezone, tenant."),
+      title: "Check semantic invariants",
+      description:
+        "Run deterministic semantic invariant checks (currency units, time units, timezone traps, and missing multi-tenant orgId/tenantId filters) on a repository or git diff.",
+      inputSchema: {
+        path: z.string().optional().describe("Directory or file path to scan (defaults to cwd)."),
+        diffRef: z
+          .string()
+          .optional()
+          .describe("Optional git ref (e.g. origin/main, HEAD~1) to only check changed lines."),
+        rules: z
+          .array(z.string())
+          .optional()
+          .describe("Optional subset of rules: currency, time, timezone, tenant."),
+      },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
     },
     async ({ path, diffRef, rules }) => {
       try {
