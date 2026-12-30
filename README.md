@@ -154,6 +154,12 @@ Exposes the `check_invariants` tool accepting `{ path?, diffRef?, rules? }`.
 
 ---
 
+## Privacy and MCP deployment model
+
+See [PRIVACY.md](./PRIVACY.md) for the project's data-handling policy.
+
+The MCP entry point uses **stdio**, not a remotely hosted HTTP service. It reads the paths explicitly supplied by the local MCP client and returns scan results over the stdio connection. Because this transport is local and process-based, network authentication and server-side request rate limiting are not applicable to the default deployment. If you expose a remote service or wrap this tool in an HTTP server, that deployment must add its own authentication, authorization, and rate limiting.
+
 ## Development
 
 ```bash
