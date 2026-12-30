@@ -38,5 +38,5 @@ export async function badTenantQueries() {
 
   // 10. Tenant column in GROUP BY must not count as a WHERE filter
   const j = "SELECT action, COUNT(*) FROM audit_logs WHERE action = 'login' GROUP BY organization_id";
-\n  return { a, b, c, d, e, f, g, h, i, j };
+  return { a, b, c, d, e, f, g, h, i, j };
 }
