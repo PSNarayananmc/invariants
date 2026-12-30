@@ -19,6 +19,21 @@ const DRIZZLE_QUERY_METHODS = new Set(["select", "selectDistinct", "update", "de
 const SQL_QUERY_RE =
   /\b(SELECT|UPDATE|DELETE)\b[\s\S]*?\b(?:FROM|UPDATE)\s+(?:[`"\[]?[A-Za-z_][A-Za-z0-9_]*[`"\]]?\.)?([`"\[]?[A-Za-z_][A-Za-z0-9_]*[`"\]]?)\b/i;
 
+// A tenant column must occur in the WHERE predicate, not in later clauses
+// such as ORDER BY or GROUP BY (which only sort/group the result set).
+const SQL_WHERE_END_RE =
+  /\b(?:GROUP\s+BY|ORDER\s+BY|HAVING|LIMIT|OFFSET|FETCH|RETURNING|FOR\s+(?:UPDATE|SHARE|NO\s+KEY\s+UPDATE|KEY\s+SHARE)|UNION|INTERSECT|EXCEPT)\b/i;
+
+function extractSqlWherePredicate(sql: string): string | null {
+  const whereMatch = /\bWHERE\b/i.exec(sql);
+  if (!whereMatch || whereMatch.index === undefined) return null;
+
+  const predicateStart = whereMatch.index + whereMatch[0].length;
+  const tail = sql.slice(predicateStart);
+  const endMatch = SQL_WHERE_END_RE.exec(tail);
+  return (endMatch ? tail.slice(0, endMatch.index) : tail).trim();
+}
+
 function isExempt(table: TableSchema, exemptSet: Set<string>): boolean {
   return (
     exemptSet.has(table.name.toLowerCase()) ||
@@ -316,8 +331,8 @@ export const tenantScopeRule: Rule = {
       if (!table || table.tenantColumns.length === 0 || isExempt(table, exemptSet)) return;
 
       const expectedCol = table.tenantColumns[0];
-      const whereIdx = sql.search(/\bWHERE\b/i);
-      if (whereIdx === -1) {
+      const wherePredicate = extractSqlWherePredicate(sql);
+      if (wherePredicate === null) {
         findings.push(
           makeFinding(
             doc,
@@ -331,11 +346,10 @@ export const tenantScopeRule: Rule = {
         return;
       }
 
-      const whereClause = sql.slice(whereIdx).toLowerCase();
       const tenantNames = buildTenantNameSet(table, ctx.config.tenantColumns);
       let hasTenant = false;
       for (const name of tenantNames) {
-        if (new RegExp(`\\b${name}\\b`, "i").test(whereClause)) {
+        if (new RegExp(`\\b${name}\\b`, "i").test(wherePredicate)) {
           hasTenant = true;
           break;
         }

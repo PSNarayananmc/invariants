@@ -41,5 +41,8 @@ export async function cleanTenantQueries(
   // 8. Prisma project query scoped by workspaceId
   const h = await prisma.project.findFirst({ where: { workspaceId } });
 
-  return { a, b, c, d, e, f, g, h };
+
+  // 9. Raw SQL remains scoped when ORDER BY follows a valid tenant predicate
+  const i = "SELECT * FROM audit_logs WHERE organization_id = $1 ORDER BY id";
+  return { a, b, c, d, e, f, g, h, i };
 }
