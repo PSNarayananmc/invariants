@@ -52,5 +52,10 @@
     "@types/node": "^22.13.10",
     "tsup": "^8.4.0",
     "vitest": "^3.0.8"
+  },
+  "homepage": "https://github.com/PSNarayananmc/invariants#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PSNarayananmc/invariants.git"
   }
 }
